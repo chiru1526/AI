@@ -15,10 +15,10 @@ def display_board(board):
         elif cell=="O":
             return Fore.BLUE + cell + Style.RESET_ALL
         else:
-            return Fore.Yellow + cell +Style.RESET_ALL
+            return Fore.YELLOW + cell +Style.RESET_ALL
 
     print(''+colored(board[0])+'|'+colored(board[1])+'|'+colored(board[2]))
-    print(Fore.CYAN+"------+-----+------"+Style.RESET_ALL)
+    print(Fore.CYAN+"--+--+--"+Style.RESET_ALL)
     print(''+colored(board[3])+'|'+colored(board[4])+'|'+colored(board[5]))
     print(Fore.CYAN+"------+-----+------"+Style.RESET_ALL)
     print(''+colored(board[6])+'|'+colored(board[7])+'|'+colored(board[8]))
@@ -88,4 +88,35 @@ def ttt():
 
         while game_on:
             display_board(board)
-            
+            if turn=="Player":
+                player_move(board, player_symbol)
+                if check_win(board, player_symbol):
+                    display_board(board)
+                    print("Congratulations"+player_name+", you have won the game")
+                    game_on=False
+                else:
+                    if check_full(board):
+                        display_board(board)
+                        print("Its a tie")
+                        break
+                    else:
+                        turn="AI"
+            else:
+                ai_move(board, ai_symbol, player_symbol)
+                if check_win(board, ai_symbol):
+                    display_board(board)
+                    print("AI has won the game")
+                    game_on=False
+                else:
+                    if check_full(board):
+                        display_board(board)
+                        print("Its a tie")
+                        break
+                    else:
+                        turn="Player"
+        play_again=input("Do wanna play again?(yes/yes):").lower()
+        if play_again != "yes":
+            print("Thank u for playing")
+            break
+if __name__=="__main__":
+    ttt()
