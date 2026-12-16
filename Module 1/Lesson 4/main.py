@@ -18,11 +18,11 @@ def display_board(board):
             return Fore.YELLOW + cell +Style.RESET_ALL
 
     print(''+colored(board[0])+'|'+colored(board[1])+'|'+colored(board[2]))
-    print(Fore.CYAN+"--+--+--"+Style.RESET_ALL)
+    print(Fore.CYAN+"-+-+-"+Style.RESET_ALL)
     print(''+colored(board[3])+'|'+colored(board[4])+'|'+colored(board[5]))
-    print(Fore.CYAN+"------+-----+------"+Style.RESET_ALL)
+    print(Fore.CYAN+"-+-+-"+Style.RESET_ALL)
     print(''+colored(board[6])+'|'+colored(board[7])+'|'+colored(board[8]))
-    print(Fore.CYAN+"------+-----+------"+Style.RESET_ALL)
+    print(Fore.CYAN+"-+-+-"+Style.RESET_ALL)
     print()
 
 def player_choice():
